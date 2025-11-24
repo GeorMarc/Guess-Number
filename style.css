@@ -1,0 +1,141 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* Gradien Latar Belakang Vaporwave */
+    background: linear-gradient(135deg, #0f0a20 0%, #3a005e 50%, #001f3f 100%);
+    font-family: 'Orbitron', sans-serif; /* Font futuristik */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #e0e0e0; /* Warna teks dasar */
+    transition: background 0.8s ease-in-out;
+}
+
+.container {
+    background: rgba(45, 0, 90, 0.4); /* Transparan ungu */
+    backdrop-filter: blur(10px); /* Efek kaca buram */
+    padding: 50px;
+    border-radius: 25px;
+    /* Border Neon Cyan */
+    border: 3px solid #0ff; 
+    /* Bayangan Neon Ungu */
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.8), 0 0 10px rgba(0, 255, 255, 0.6);
+    text-align: center;
+    width: 90%;
+    max-width: 550px;
+}
+
+h1 {
+    color: #0ff; /* Cyan Neon */
+    font-weight: 900;
+    font-size: 1.8em;
+    margin-bottom: 25px;
+    letter-spacing: 4px;
+    /* Bayangan teks neon */
+    text-shadow: 0 0 5px #0ff, 0 0 10px #0ff;
+}
+
+.number-display {
+    margin: 40px 0;
+    padding: 25px;
+    /* Gradien latar belakang display */
+    background: linear-gradient(45deg, #2b004a, #110022);
+    border-radius: 15px;
+    border: 2px solid #f0f; /* Magenta */
+    /* Bayangan dalam (inset) untuk efek layar */
+    box-shadow: inset 0 0 10px #f0f, 0 0 15px rgba(255, 0, 255, 0.4);
+}
+
+#currentNumber {
+    font-size: 7em;
+    font-weight: 900;
+    color: #f0f; /* Magenta Neon */
+    transition: all 0.1s ease-out;
+    display: inline-block;
+    /* Bayangan Angka Neon */
+    text-shadow: 0 0 10px #f0f, 0 0 20px rgba(255, 0, 255, 0.5);
+}
+
+.status-text {
+    margin: 15px 0 35px;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #fff;
+    /* Bayangan halus */
+    text-shadow: 0 0 2px #000;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.main-button, .reset-button {
+    padding: 16px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Tombol Utama (Tambah) */
+.main-button {
+    background: linear-gradient(90deg, #0ff, #f0f); /* Gradien Cyan ke Magenta */
+    color: #000; 
+    /* Bayangan kotak yang meniru glow */
+    box-shadow: 0 0 10px #0ff, 0 0 20px #f0f;
+}
+
+.main-button:hover {
+    background: linear-gradient(90deg, #f0f, #0ff); /* Balik Gradien saat hover */
+    box-shadow: 0 0 15px #0ff, 0 0 25px #f0f;
+}
+
+.main-button:active {
+    transform: translateY(2px); /* Efek tekan */
+    box-shadow: 0 0 5px #0ff;
+}
+
+/* Tombol Reset */
+.reset-button {
+    background-color: #555; /* Abu-abu gelap */
+    color: #e0e0e0;
+    border: 1px solid #777;
+    box-shadow: 0 4px 0 #333;
+}
+
+.reset-button:hover {
+    background-color: #777;
+    box-shadow: 0 6px 0 #444;
+}
+
+.reset-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #333;
+}
+
+/* Kelas saat mencapai target */
+.win-state {
+    /* Bayangan kontainer berubah jadi lebih intens saat WIN */
+    box-shadow: 0 0 40px #f0f, 0 0 15px #0ff, 0 0 50px rgba(255, 255, 255, 0.5); 
+}
+
+/* Animasi untuk angka yang berubah */
+.increment-pulse {
+    animation: pulse 0.3s ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); text-shadow: 0 0 15px #0ff, 0 0 30px #f0f; }
+    100% { transform: scale(1); }
+}
